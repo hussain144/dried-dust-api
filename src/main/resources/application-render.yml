@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:10000}
+  error:
+    include-message: never
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+app:
+  cors-origin: ${CORS_ORIGIN}
+  frontend-url: ${FRONTEND_URL}
+  jwt:
+    secret: ${JWT_SECRET}
+  admin:
+    email: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
+  storage:
+    upload-dir: ${UPLOAD_DIR:/tmp/dried-dust-uploads}
+
+msg91:
+  authkey: ${MSG91_AUTHKEY:}

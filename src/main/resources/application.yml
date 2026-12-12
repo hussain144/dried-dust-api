@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/drieddust_local}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: ${SMTP_CONNECTION_TIMEOUT:5000}
+      mail.smtp.timeout: ${SMTP_TIMEOUT:5000}
+      mail.smtp.writetimeout: ${SMTP_WRITE_TIMEOUT:5000}
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  cors-origin: ${CORS_ORIGIN:http://localhost:4200}
+  frontend-url: ${FRONTEND_URL:http://localhost:4200}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-hours: 8
+  admin:
+    email: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
+  storage:
+    upload-dir: ${UPLOAD_DIR:uploads}
+
+msg91:
+  authkey: ${MSG91_AUTHKEY:}
