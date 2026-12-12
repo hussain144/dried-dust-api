@@ -37,7 +37,7 @@ Generate a JWT secret locally with Node.js:
 node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
 ```
 
-Email is disabled by default; configure `MAIL_ENABLED`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, and `SMTP_PASSWORD` only if email features are needed. Never commit production credentials or a populated `.env` file.
+Email verification links, password resets, and order notifications use SMTP. MSG91 OTP sign-in is a separate flow and does not depend on SMTP. For Gmail, set `MAIL_ENABLED=true`, `SMTP_HOST=smtp.gmail.com`, and `SMTP_PORT=587`; use the sending account as `SMTP_USERNAME` and a Google App Password as `SMTP_PASSWORD`. Keep the account password/app password only in Render environment settings. Never commit production credentials or a populated `.env` file.
 
 Uploaded product images are written to Render's ephemeral filesystem under `/tmp/dried-dust-uploads`. They can disappear on restart or redeploy; use durable object storage if uploaded images need to persist.
 
